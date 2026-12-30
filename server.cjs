@@ -33,6 +33,7 @@ const authRoutes = require('./server/routes/auth.cjs')(ctx);
 const configRoutes = require('./server/routes/config.cjs')();
 const serverRoutes = require('./server/routes/servers.cjs')();
 const dataRoutes = require('./server/routes/data.cjs')();
+const longMemoryRoutes = require('./server/routes/longmemory.cjs')();
 const aiUsageRoutes = require('./server/routes/ai-usage.cjs')();
 const systemRoutes = require('./server/routes/system.cjs')(ctx);
 const proxyRoutes = require('./server/routes/proxy.cjs')();
@@ -164,6 +165,9 @@ const server = http.createServer(async (req, res) => {
 
   // Data routes (todos, notes)
   if (dataRoutes.handle(req, res, pathname)) return;
+
+  // Optional LongMemory provider (only active with LONG_MEMORY_ENABLED=1)
+  if (await longMemoryRoutes.handle(req, res, pathname)) return;
 
   // AI usage routes
   if (await aiUsageRoutes.handle(req, res, pathname)) return;
