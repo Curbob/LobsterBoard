@@ -84,5 +84,8 @@
   },
   "dependencies": {
     "systeminformation": "^5.30.7"
+  },
+  "optionalDependencies": {
+    "longmemory": "^2.1.6"
   }
 }
